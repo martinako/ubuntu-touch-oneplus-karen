@@ -1,0 +1,47 @@
+# deviceinfo per a halium-generic-adaptation-build-tools
+# https://gitlab.com/ubports/porting/community-ports/halium-generic-adaptation-build-tools
+#
+# ⚠️ ESBORRANY: els valors marcats amb TODO s'han de confirmar amb el boot.img original.
+
+deviceinfo_name="OnePlus Nord 2T 5G"
+deviceinfo_manufacturer="OnePlus"
+deviceinfo_codename="karen"
+deviceinfo_arch="aarch64"
+deviceinfo_kernel_arch="arm64"
+
+# El mòbil té Android 14 (OxygenOS 14), per tant Halium 14
+deviceinfo_halium_version="14"
+deviceinfo_ubuntu_touch_release="24.04-2.x"
+
+# Nucli: el de la comunitat LineageOS (mt6893-development), que compila sencer.
+# El de OnePlusOSS no compila tal com està: hi falten els controladors propis d'OPLUS.
+deviceinfo_kernel_source="https://github.com/mt6893-development/android_kernel_oplus_mt6893"
+deviceinfo_kernel_source_branch="lineage-23.2"
+deviceinfo_kernel_defconfig="mt6893_defconfig"
+# Fragment amb les opcions de Halium/Ubuntu Touch: kernel/halium.config
+deviceinfo_kernel_clang_compile="true"
+deviceinfo_kernel_llvm_compile="true"
+deviceinfo_kernel_use_lld="true"
+deviceinfo_kernel_image_name="Image.gz"
+deviceinfo_kernel_disable_modules="true"
+
+# Línia d'ordres del nucli (de BoardConfigCommon.mk de mt6893-common)
+# TODO: afegir els paràmetres de Halium (systempart, etc.) quan provem l'arrencada
+deviceinfo_kernel_cmdline="bootopt=64S3,32N2,64N2 console=tty0 apparmor=1 security=apparmor"
+
+# Imatge d'arrencada (de BoardConfigCommon.mk)
+deviceinfo_bootimg_header_version="2"
+deviceinfo_flash_pagesize="2048"
+deviceinfo_flash_offset_base="0x40078000"
+deviceinfo_flash_offset_kernel="0x00008000"
+deviceinfo_flash_offset_ramdisk="0x11088000"
+deviceinfo_flash_offset_second="0x00e88000"
+deviceinfo_flash_offset_tags="0x07c08000"
+deviceinfo_flash_offset_dtb="0x07c08000"
+deviceinfo_bootimg_os_version="14"
+deviceinfo_bootimg_os_patch_level="TODO"     # TODO: del boot.img original
+deviceinfo_bootimg_partition_size="TODO"     # TODO: mida de la partició boot
+deviceinfo_bootimg_dt="mediatek/mt6893.dtb"  # TODO: confirmar el nom del dtb principal
+
+deviceinfo_ramdisk_compression="gzip"
+deviceinfo_prebuilt_boot_ramdisk_source="https://github.com/halium/initramfs-tools-halium/releases/download/continuous/initrd.img-touch-arm64"

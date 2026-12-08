@@ -29,3 +29,29 @@
 **Dades del nostre mòbil:** CPH2399, OxygenOS 14.0 (Android 14). L'opció
 "Desbloqueig d'OEM" hi és. Farem servir la branca del nucli d'Android 14:
 `oneplus/mt6893_14_14.0.0_nord_2t_5g`.
+
+### El nucli
+
+- El nucli de OnePlus és un **Linux 4.19**. El Nord 2T hi apareix com a **projecte 21881**
+  (`arch/arm64/boot/dts/mediatek/oplus6893_21881.dts`, que inclou `mt6893_Karen_sn100.dtsi`).
+- ❌ **El codi de OnePlus no compila tal com està.** Hi falten molts directoris amb els
+  controladors propis d'OPLUS (`kernel/sched_assist`, `drivers/input/oplus_fp_drivers`,
+  `drivers/input/touchscreen/oplus_touchscreen`, sensors...).
+- ✅ **Solució:** fem servir el nucli de la comunitat LineageOS,
+  [mt6893-development/android_kernel_oplus_mt6893](https://github.com/mt6893-development/android_kernel_oplus_mt6893)
+  (branca `lineage-23.2`, Linux 4.19.325), que ja té aquestes peces. Defconfig: `mt6893_defconfig`.
+- Paràmetres de la imatge d'arrencada, trets de
+  [android_device_oplus_mt6893-common](https://github.com/mt6893-development/android_device_oplus_mt6893-common):
+  header v2, pagesize 2048, base `0x40078000`, `Image.gz`, cmdline `bootopt=64S3,32N2,64N2`.
+
+### Opcions d'Ubuntu Touch
+
+- Hem passat l'script `check-kernel-config` de [Halium](https://github.com/Halium/halium-boot)
+  per activar el que necessita Ubuntu Touch (namespaces, cgroups, DEVTMPFS, VT, AppArmor...).
+  El resultat és a [`kernel/halium.config`](../kernel/halium.config).
+- AppArmor queda com a seguretat per defecte. ⚠️ Per al confinament complet de les apps,
+  probablement caldrà aplicar els pedaços d'AppArmor que fa servir UBports per als nuclis antics.
+- Les eines oficials (`halium-generic-adaptation-build-tools`) admeten **Halium 14**, que
+  encaixa amb l'Android 14 del mòbil. Primer esborrany de configuració: [`deviceinfo`](../deviceinfo).
+
+**Pendent:** que el nucli compili sencer amb aquestes opcions.
