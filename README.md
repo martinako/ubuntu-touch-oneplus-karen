@@ -25,7 +25,7 @@ així que aquest repositori documenta tot el procés, errors inclosos.
 |---|---|
 | Codi del nucli publicat per OnePlus | ✅ Trobat |
 | Bootloader desbloquejable | ✅ Sí (oficial, amb `fastboot`) |
-| Dades del mòbil recollides | ⏳ En curs |
+| Dades del mòbil recollides | ✅ CPH2399, OxygenOS 14 |
 | Nucli compilat amb configuració Halium | ⬜ |
 | Arrencada fins a terminal (SSH per USB) | ⬜ |
 | Interfície gràfica (Lomiri) | ⬜ |

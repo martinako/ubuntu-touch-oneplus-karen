@@ -13,10 +13,13 @@
 
 | | |
 |---|---|
-| Model exacte | ⏳ pendent |
-| Versió d'OxygenOS | ⏳ pendent |
-| Versió d'Android | ⏳ pendent |
-| "Desbloqueig d'OEM" disponible | ⏳ pendent |
+| Model exacte | CPH2399 |
+| Versió d'OxygenOS | 14.0 |
+| Versió d'Android | 14 |
+| "Desbloqueig d'OEM" disponible | ✅ Sí (encara no activat) |
+
+Com que el mòbil té Android 14, la branca del nucli que farem servir és
+`oneplus/mt6893_14_14.0.0_nord_2t_5g`.
 
 > No publiquem aquí cap dada personal (IMEI, número de sèrie, etc.).
 

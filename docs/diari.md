@@ -26,4 +26,6 @@
 - En els OnePlus amb MediaTek, si es trenca la part d'arrencada, la recuperació d'emergència
   necessita eines oficials. Mai tocarem les particions `preloader`, `lk` ni `boot_para`.
 
-**Següent pas:** apuntar model, versió d'OxygenOS i si l'opció "Desbloqueig d'OEM" està disponible.
+**Dades del nostre mòbil:** CPH2399, OxygenOS 14.0 (Android 14). L'opció
+"Desbloqueig d'OEM" hi és. Farem servir la branca del nucli d'Android 14:
+`oneplus/mt6893_14_14.0.0_nord_2t_5g`.
