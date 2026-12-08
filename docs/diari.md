@@ -54,4 +54,16 @@
 - Les eines oficials (`halium-generic-adaptation-build-tools`) admeten **Halium 14**, que
   encaixa amb l'Android 14 del mòbil. Primer esborrany de configuració: [`deviceinfo`](../deviceinfo).
 
+### Ubuntu Touch o Droidian?
+
+L'objectiu és un **"mini PC mòbil"**: teclat tàctil, i mode escriptori amb teclat i ratolí Bluetooth.
+(El Nord 2T no treu imatge pel USB-C, així que tot serà a la pantalla del mòbil.)
+
+- **Droidian** (Debian + Phosh) seria el més semblant a un PC, però encara
+  [no admet Halium 14](https://github.com/droidian/porting-guide/discussions/39).
+- **Ubuntu Touch** sí que admet Halium 14, té mode escriptori (convergència) i apps de PC amb Libertine.
+
+**Decisió:** seguim amb **Ubuntu Touch**. El nucli és comú, així que si més endavant Droidian
+admet Halium 14, es podrà provar aprofitant aquesta feina.
+
 **Pendent:** que el nucli compili sencer amb aquestes opcions.
