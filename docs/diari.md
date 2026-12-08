@@ -66,4 +66,13 @@ L'objectiu és un **"mini PC mòbil"**: teclat tàctil, i mode escriptori amb te
 **Decisió:** seguim amb **Ubuntu Touch**. El nucli és comú, així que si més endavant Droidian
 admet Halium 14, es podrà provar aprofitant aquesta feina.
 
-**Pendent:** que el nucli compili sencer amb aquestes opcions.
+### Primera compilació ✅
+
+- El nucli **compila sense errors** amb les opcions de Halium (clang 18, 13 minuts amb 4 nuclis).
+- Surt `Image.gz` (18 MB) i el dtb principal `mt6893.dtb`. No toquem la partició `dtbo`: s'hi queda l'original.
+- Primera imatge de prova, `boot-karen-prova1.img`: nucli + ramdisk de Halium + dtb, header v2.
+  Es pot refer amb [`scripts/build-boot.sh`](../scripts/build-boot.sh).
+
+**Què esperem de la prova 1:** no hi ha cap Ubuntu instal·lat, així que el ramdisk no trobarà el
+sistema i obrirà una **consola de depuració per USB**. Si l'ordinador veu una xarxa nova pel cable
+(`192.168.2.15`), vol dir que el nucli arrenca. Seria la primera fita.
